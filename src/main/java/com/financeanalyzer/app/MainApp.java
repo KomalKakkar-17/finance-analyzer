@@ -154,7 +154,7 @@ public class MainApp extends Application {
 
         // Controllers for active modules
         DashboardController dashController = new DashboardController(
-                transactionDao, budgetDao, savingsGoalDao, transactionService, heuristicEngine, user
+                transactionDao, budgetDao, savingsGoalDao, heuristicEngine, user
         );
         Node dashView = dashController.getView();
 

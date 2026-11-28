@@ -10,7 +10,6 @@ import com.financeanalyzer.model.SavingsGoal;
 import com.financeanalyzer.model.User;
 import com.financeanalyzer.rules.AnalysisContext;
 import com.financeanalyzer.service.HeuristicEngine;
-import com.financeanalyzer.service.TransactionService;
 import com.financeanalyzer.util.AppLogger;
 import com.financeanalyzer.util.DateUtil;
 import com.financeanalyzer.util.MoneyUtil;
@@ -21,7 +20,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.chart.*;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
@@ -39,7 +37,7 @@ import java.util.logging.Logger;
  * Controller for the Dashboard screen.
  * Implements FR-15.
  * Features KPI summary cards, PieChart of category expenses, BarChart of monthly trends,
- * Recent activity queue ListView (demonstrating LinkedList), and savings goal progress.
+ * and savings goal progress.
  */
 public class DashboardController {
 
@@ -48,7 +46,6 @@ public class DashboardController {
     private final TransactionDao transactionDao;
     private final BudgetDao budgetDao;
     private final SavingsGoalDao savingsGoalDao;
-    private final TransactionService transactionService;
     private final HeuristicEngine heuristicEngine;
     private final User currentUser;
     private final VBox insightsContainer = new VBox();
@@ -60,13 +57,11 @@ public class DashboardController {
     public DashboardController(TransactionDao transactionDao,
                                BudgetDao budgetDao,
                                SavingsGoalDao savingsGoalDao,
-                               TransactionService transactionService,
                                HeuristicEngine heuristicEngine,
                                User currentUser) {
         this.transactionDao = Objects.requireNonNull(transactionDao, "TransactionDao must not be null.");
         this.budgetDao = Objects.requireNonNull(budgetDao, "BudgetDao must not be null.");
         this.savingsGoalDao = Objects.requireNonNull(savingsGoalDao, "SavingsGoalDao must not be null.");
-        this.transactionService = Objects.requireNonNull(transactionService, "TransactionService must not be null.");
         this.heuristicEngine = Objects.requireNonNull(heuristicEngine, "HeuristicEngine must not be null.");
         this.currentUser = Objects.requireNonNull(currentUser, "currentUser must not be null.");
     }
@@ -287,27 +282,7 @@ public class DashboardController {
             }
         }
 
-        // 2. Recent Activity Queue (Unit 2 LinkedList Demonstration)
-        VBox activityBox = new VBox(10);
-        activityBox.getStyleClass().add("card");
-        activityBox.setPadding(new Insets(16));
-        HBox.setHgrow(activityBox, Priority.ALWAYS);
-
-        Label activityTitle = new Label("Recent Activity (LinkedList Queue)");
-        activityTitle.getStyleClass().add("card-title");
-
-        ListView<String> activityList = new ListView<>();
-        activityList.setPrefHeight(180);
-        List<String> activities = transactionService.getRecentActivityList();
-        if (activities.isEmpty()) {
-            activityList.getItems().add("No recent actions recorded in this session.");
-        } else {
-            activityList.getItems().addAll(activities);
-        }
-
-        activityBox.getChildren().addAll(activityTitle, activityList);
-
-        row.getChildren().addAll(goalsBox, activityBox);
+        row.getChildren().add(goalsBox);
         return row;
     }
 }
