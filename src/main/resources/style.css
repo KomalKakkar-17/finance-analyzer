@@ -232,6 +232,16 @@
     -fx-font-weight: 500;
 }
 
+.goal-name {
+    -fx-text-fill: -color-text-main;
+    -fx-font-weight: 700;
+}
+
+.goal-amount {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 11px;
+}
+
 /* --------------------------------------------------------------------------
    7. Stat / KPI Cards
    -------------------------------------------------------------------------- */
@@ -390,6 +400,11 @@
 .table-row-cell:selected {
     -fx-background-color: -color-primary-light;
     -fx-border-color: transparent;
+    -fx-text-fill: -color-text-main;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: -color-text-main;
 }
 
 .table-row-cell:hover {
@@ -648,6 +663,28 @@
 
 .chart-legend {
     -fx-background-color: transparent;
+}
+
+.chart-legend .label {
+    -fx-text-fill: -color-text-main;
+}
+
+.axis {
+    -fx-tick-label-fill: -color-text-muted;
+}
+
+.axis-label {
+    -fx-fill: -color-text-main;
+}
+
+.axis-tick-mark,
+.axis-minor-tick-mark {
+    -fx-stroke: -color-border;
+}
+
+.chart-horizontal-grid-lines,
+.chart-vertical-grid-lines {
+    -fx-stroke: -color-border;
 }
 
 .chart-pie-label {

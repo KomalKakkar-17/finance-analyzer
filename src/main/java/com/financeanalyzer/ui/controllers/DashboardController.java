@@ -267,11 +267,11 @@ public class DashboardController {
                 VBox item = new VBox(4);
                 HBox top = new HBox();
                 Label gTitle = new Label(g.getTitle());
-                gTitle.setStyle("-fx-font-weight: bold;");
+                gTitle.getStyleClass().add("goal-name");
                 Region sp = new Region();
                 HBox.setHgrow(sp, Priority.ALWAYS);
                 Label gAmt = new Label(MoneyUtil.formatCurrency(g.getSavedAmount()) + " / " + MoneyUtil.formatCurrency(g.getTargetAmount()));
-                gAmt.setStyle("-fx-font-size: 11px;");
+                gAmt.getStyleClass().add("goal-amount");
                 top.getChildren().addAll(gTitle, sp, gAmt);
 
                 ProgressBar bar = new ProgressBar(g.getProgressPercentage() / 100.0);
